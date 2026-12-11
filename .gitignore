@@ -1,3 +1,4 @@
 validacao/*.json
+!validacao/simulado-*.json
 __pycache__/
 *.pyc

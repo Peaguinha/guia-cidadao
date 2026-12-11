@@ -1,0 +1,242 @@
+{
+  "projeto": "Guia Cidadão",
+  "aviso": "DADOS SIMULADOS: não houve participantes.",
+  "achados": [
+    [
+      "O botão “Aa Ajustes” não é reconhecido como aumentar a letra.",
+      "Alta",
+      "Trocar o rótulo para “Aumentar letra”.",
+      "Não"
+    ],
+    [
+      "O botão Próximo passo fica abaixo da área visível.",
+      "Média",
+      "Reduzir a altura da ilustração nos passos.",
+      "Não"
+    ],
+    [
+      "A resposta do treino de golpes não é lida em voz alta.",
+      "Baixa",
+      "Incluir a leitura do retorno de cada mensagem.",
+      "Não"
+    ]
+  ],
+  "sessoes": [
+    {
+      "codigo": "S1",
+      "simulado": true,
+      "data": "2026-12-10",
+      "idade": "60 a 74",
+      "perfil": "Pessoa idosa",
+      "familiaridade": "Pouca",
+      "recurso": "Letra ampliada",
+      "tarefas": [
+        {
+          "id": "T1",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 74,
+          "erros": 1,
+          "obs": ""
+        },
+        {
+          "id": "T2",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 168,
+          "erros": 2,
+          "obs": "Voltou um passo para reler o texto sobre a senha."
+        },
+        {
+          "id": "T3",
+          "resultado": "Não conseguiu",
+          "segundos": 95,
+          "erros": 4,
+          "obs": "Não reconheceu o botão Aa Ajustes como forma de aumentar a letra."
+        },
+        {
+          "id": "T4",
+          "resultado": "Conseguiu com ajuda",
+          "segundos": 82,
+          "erros": 1,
+          "obs": "Precisou que repetissem o que procurar."
+        }
+      ],
+      "sus": [
+        4,
+        3,
+        3,
+        4,
+        4,
+        2,
+        3,
+        2,
+        4,
+        3
+      ],
+      "susPontos": 60.0,
+      "maisDificil": "Achar onde aumentar a letra.",
+      "maisAjudou": "Um passo de cada vez."
+    },
+    {
+      "codigo": "S2",
+      "simulado": true,
+      "data": "2026-12-10",
+      "idade": "45 a 59",
+      "perfil": "Baixa escolaridade",
+      "familiaridade": "Média",
+      "recurso": "Nenhum",
+      "tarefas": [
+        {
+          "id": "T1",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 52,
+          "erros": 0,
+          "obs": ""
+        },
+        {
+          "id": "T2",
+          "resultado": "Conseguiu com ajuda",
+          "segundos": 141,
+          "erros": 3,
+          "obs": "Procurou o botão Próximo passo abaixo da área visível da tela."
+        },
+        {
+          "id": "T3",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 38,
+          "erros": 1,
+          "obs": ""
+        },
+        {
+          "id": "T4",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 61,
+          "erros": 0,
+          "obs": ""
+        }
+      ],
+      "sus": [
+        4,
+        2,
+        4,
+        3,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2
+      ],
+      "susPontos": 72.5,
+      "maisDificil": "Rolar a tela para achar o botão.",
+      "maisAjudou": "Os desenhos e o botão de ouvir."
+    },
+    {
+      "codigo": "S3",
+      "simulado": true,
+      "data": "2026-12-10",
+      "idade": "30 a 44",
+      "perfil": "Deficiência visual",
+      "familiaridade": "Média",
+      "recurso": "Óculos ou lupa",
+      "tarefas": [
+        {
+          "id": "T1",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 66,
+          "erros": 1,
+          "obs": ""
+        },
+        {
+          "id": "T2",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 126,
+          "erros": 1,
+          "obs": ""
+        },
+        {
+          "id": "T3",
+          "resultado": "Conseguiu com ajuda",
+          "segundos": 47,
+          "erros": 2,
+          "obs": "Só achou o ajuste depois de ouvir que ficava no topo."
+        },
+        {
+          "id": "T4",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 70,
+          "erros": 0,
+          "obs": "Pediu que a resposta do golpe também fosse lida em voz alta."
+        }
+      ],
+      "sus": [
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2
+      ],
+      "susPontos": 75.0,
+      "maisDificil": "Ler os avisos em letra menor.",
+      "maisAjudou": "Alto contraste."
+    },
+    {
+      "codigo": "S4",
+      "simulado": true,
+      "data": "2026-12-10",
+      "idade": "18 a 29",
+      "perfil": "Apoiador",
+      "familiaridade": "Muita",
+      "recurso": "Nenhum",
+      "tarefas": [
+        {
+          "id": "T1",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 21,
+          "erros": 0,
+          "obs": ""
+        },
+        {
+          "id": "T2",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 58,
+          "erros": 0,
+          "obs": ""
+        },
+        {
+          "id": "T3",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 12,
+          "erros": 0,
+          "obs": ""
+        },
+        {
+          "id": "T4",
+          "resultado": "Conseguiu sozinho",
+          "segundos": 25,
+          "erros": 0,
+          "obs": ""
+        }
+      ],
+      "sus": [
+        4,
+        1,
+        5,
+        1,
+        5,
+        2,
+        5,
+        1,
+        4,
+        1
+      ],
+      "susPontos": 92.5,
+      "maisDificil": "Nada em especial.",
+      "maisAjudou": "Mandar o passo a passo para outra pessoa."
+    }
+  ]
+}

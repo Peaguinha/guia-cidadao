@@ -138,22 +138,41 @@ TAREFAS = [
 ]
 
 
+def achados_simulados():
+    linhas = []
+    for arquivo in sorted(glob.glob(os.path.join(FASE2, "validacao", "*.json"))):
+        with open(arquivo, encoding="utf-8") as f:
+            linhas += json.load(f).get("achados", [])
+    return linhas
+
+
 def escapar(t):
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def resultados(sessoes):
+    reais = [s for s in sessoes if not s.get("simulado")]
+    simuladas = [s for s in sessoes if s.get("simulado")]
+    saida = bloco_resultados(reais) if reais or not simuladas else []
+    if simuladas:
+        saida += [p("Simulação com perfis fictícios", H2),
+                  p("Conforme orientação do professor, o instrumento foi demonstrado com sessões simuladas, sem participantes reais.")]
+        saida += bloco_resultados(simuladas, simulado=True)
+    return saida
+
+
+def bloco_resultados(sessoes, simulado=False):
     if not sessoes:
         vazio = [["Participante", "Perfil / idade", "T1", "T2", "T3", "T4", "SUS"]] + [["P%d" % i, "", "", "", "", "", ""] for i in range(1, 6)]
         return [
-            p("<b>Situação nesta versão: os testes com usuários ainda não foram aplicados.</b> Nenhum resultado é apresentado "
-              "como obtido. O instrumento está pronto no protótipo (endereço do protótipo seguido de #/avaliacao; na tela inicial, Saiba mais, no fim da página) e, em papel, no Apêndice A. "
+            p("<b>Situação nesta versão: os testes com pessoas reais ainda não foram aplicados.</b> Nenhum resultado é apresentado "
+              "como obtido de participantes. O instrumento está pronto no protótipo (endereço do protótipo seguido de #/avaliacao; na tela inicial, Saiba mais, no fim da página) e, em papel, no Apêndice A. "
               "Depois das sessões, os arquivos baixados vão para a pasta <i>validacao</i> e este documento é gerado de novo, "
               "preenchendo automaticamente esta seção.", NOTA),
             tabela(vazio, [0.15, 0.31, 0.09, 0.09, 0.09, 0.09, 0.18]),
         ]
     curto = {"Conseguiu sozinho": "Sozinho", "Conseguiu com ajuda": "Com ajuda", "Não conseguiu": "Não"}
-    linhas = [["Participante", "Perfil / idade", "T1", "T2", "T3", "T4", "SUS"]]
+    linhas = [["Participante", "Perfil fictício / idade" if simulado else "Perfil / idade", "T1", "T2", "T3", "T4", "SUS"]]
     for s in sessoes:
         t = {x["id"]: "%s<br/>%d s" % (curto.get(x["resultado"], x["resultado"]), x["segundos"]) for x in s["tarefas"]}
         linhas.append([escapar(s["codigo"]), escapar("%s, %s" % (s["perfil"], s["idade"]))]
@@ -178,13 +197,14 @@ def resultados(sessoes):
             if s.get(chave):
                 obs.append([escapar(s["codigo"]), rotulo, escapar(s[chave])])
     saida = [
-        p("Participantes: <b>%d</b>. Conclusão sem ajuda: <b>%.0f%%</b> das tarefas (meta: 80%%). SUS médio: <b>%.1f</b> (meta: 68)." % (len(sessoes), taxa, sus)),
-        p("A amostra é pequena: os números orientam melhorias e não representam toda a população.", P),
+        p(("Perfis simulados: <b>%d</b>." if simulado else "Participantes: <b>%d</b>.") % len(sessoes)
+          + " Conclusão sem ajuda: <b>%.0f%%</b> das tarefas (meta: 80%%). SUS médio: <b>%.1f</b> (meta: 68)." % (taxa, sus)),
+        p("Os valores são ilustrativos e servem para mostrar como a análise é feita." if simulado else "A amostra é pequena: os números orientam melhorias e não representam toda a população.", P),
         tabela(linhas, [0.14, 0.26, 0.12, 0.12, 0.12, 0.12, 0.12]), Spacer(1, 8),
         tabela(resumo, [0.12, 0.17, 0.17, 0.18, 0.18, 0.18]),
     ]
     if obs:
-        saida += [p("Observações registradas", H2), tabela([["Participante", "Onde", "Anotação"]] + obs, [0.15, 0.16, 0.69])]
+        saida += [p("Observações simuladas" if simulado else "Observações registradas", H2), tabela([["Participante", "Onde", "Anotação"]] + obs, [0.15, 0.16, 0.69])]
     return saida
 
 
@@ -204,6 +224,7 @@ def montar():
         v = json.load(f)
     c = v["cenarios"]
     sessoes = carregar_sessoes()
+    reais = [s for s in sessoes if not s.get("simulado")]
     h = []
 
     # ----- capa -----
@@ -233,7 +254,7 @@ def montar():
                   ["Protótipos de baixa e alta fidelidade", "Feito", "Esboços das telas principais e protótipo funcional (seções 2 e 3)."],
                   ["Escopo mínimo (MVP)", "Feito", "4 serviços, passo a passo, voz, checklist, ajustes de leitura, golpes, ajuda e modo apoiador."],
                   ["Testes de acessibilidade", "Parcial", "Verificação técnica automatizada. Falta leitor de tela e usuários com deficiência."],
-                  ["Testes de usabilidade com usuários", "Feito" if sessoes else "Preparado", "Roteiro, consentimento, tarefas e questionário dentro do protótipo (seção 6)."],
+                  ["Testes de usabilidade com usuários", "Feito" if reais else ("Simulado" if sessoes else "Preparado"), "Roteiro, consentimento, tarefas e questionário dentro do protótipo (seção 6)."],
                   ["Entrevistas, observação e workshops", "Não realizado", "Continuam pendentes; as personas seguem como hipóteses."],
                   ["Refinamento", "Parcial", "Corrigidos os problemas achados na verificação técnica."]],
                  [0.32, 0.15, 0.53]),
@@ -307,7 +328,25 @@ def montar():
                   ["Interromper", "Precisa recomeçar do zero.", "“Continuar de onde parei” na tela inicial."],
                   ["Terminar", "Não sabe se deu certo.", "Tela final com o sinal de sucesso e o próximo passo."]],
                  [0.14, 0.34, 0.52]),
-          p("4.2 Heurísticas de Nielsen aplicadas", H2),
+          p("4.2 Jornada de José (persona apoiadora)", H2),
+          tabela([["Momento", "Dificuldade prevista", "Resposta no protótipo"],
+                  ["Começar a ajudar", "Acaba fazendo tudo no lugar da avó.", "Modo apoiador: ensinar sem tomar o celular, com cinco orientações."],
+                  ["Senha", "Pede ou guarda a senha para agilizar.", "Aviso para nunca pedir, anotar ou guardar a senha."],
+                  ["Ajudar à distância", "Explica por telefone e a pessoa se perde.", "Envia o link do serviço; o pedido de ajuda chega com o passo exato."],
+                  ["Repetir depois", "Precisa explicar tudo de novo.", "O passo a passo fica disponível e é retomado no aparelho de quem usa."],
+                  ["O que ainda falta", "Queria um histórico das orientações.", "Não implementado nesta fase."]],
+                 [0.17, 0.33, 0.50]),
+          p("4.3 Jornada de Ana (persona com deficiência visual)", H2),
+          tabela([["Momento", "Dificuldade prevista", "Resposta no protótipo"],
+                  ["Abrir", "Percorre muita coisa até chegar ao conteúdo.", "Link para pular ao conteúdo e um título principal por tela."],
+                  ["Navegar", "Botões sem nome e ordem de leitura confusa.", "Controles com nome em texto e ordem igual à da tela."],
+                  ["Mudar de tela", "Não percebe que a tela mudou.", "O foco vai para o título e as mudanças são anunciadas."],
+                  ["Imagens", "Figura sem descrição.", "Ilustrações com texto alternativo; ícones decorativos ignorados."],
+                  ["Preencher", "Não sabe qual campo está errado.", "Rótulo, instrução e mensagem de erro ligados ao campo."],
+                  ["O que ainda falta", "Confirmar que tudo funciona com o leitor de tela.", "Não testado com TalkBack nem NVDA."]],
+                 [0.17, 0.33, 0.50]),
+          CondPageBreak(8 * cm),
+          p("4.4 Heurísticas de Nielsen aplicadas", H2),
           tabela([["Heurística", "Aplicação"],
                   ["Visibilidade do estado", "Passo atual, barra de andamento, contagem de documentos."],
                   ["Linguagem do mundo real", "Situações de vida, frases curtas e glossário no próprio passo."],
@@ -319,7 +358,7 @@ def montar():
                   ["Ajuda", "“Não consegui” em todos os passos e tela de ajuda."]],
                  [0.32, 0.68]),
           CondPageBreak(15 * cm),
-          p("4.3 Retomar e ajustar", H2),
+          p("4.5 Retomar e ajustar", H2),
           telas(("04-retomar", "Retomada do último passo visto."),
                 ("08-ajustes", "Ajustes disponíveis em todas as telas."),
                 ("12-tarefa-em-andamento", "Modo avaliação: a tarefa acompanha a pessoa."))]
@@ -381,9 +420,14 @@ def montar():
     h += resultados(sessoes)
     h += [p("6.4 Como os achados viram mudanças", H2),
           p("Cada problema observado recebe gravidade: <b>alta</b> (impede a tarefa), <b>média</b> (atrasa ou exige ajuda) ou "
-            "<b>baixa</b> (incomoda). Corrigem-se primeiro os de gravidade alta, e a tarefa é testada de novo."),
-          tabela([["Problema observado", "Gravidade", "Mudança feita", "Retestado?"], ["<br/>", "", "", ""], ["<br/>", "", "", ""]],
-                 [0.4, 0.14, 0.32, 0.14])]
+            "<b>baixa</b> (incomoda). Corrigem-se primeiro os de gravidade alta, e a tarefa é testada de novo.")]
+    if reais or not achados_simulados():
+        h += [tabela([["Problema observado", "Gravidade", "Mudança feita", "Retestado?"], ["<br/>", "", "", ""], ["<br/>", "", "", ""]],
+                     [0.4, 0.14, 0.32, 0.14])]
+    if achados_simulados():
+        h += [Spacer(1, 10), KeepTogether([p("Exemplo de análise a partir da simulação (mudanças propostas):"),
+                                           tabela([["Problema na simulação", "Gravidade", "Mudança proposta", "Retestado?"]] + achados_simulados(),
+                                                  [0.4, 0.14, 0.32, 0.14])])]
 
     # ----- 7. rastreabilidade -----
     h += [PageBreak(), p("7. Requisitos da Fase 1 no protótipo", H1),
@@ -409,7 +453,7 @@ def montar():
                   ["RS05", "Compreensão por vários níveis de escolaridade", "Pendente", "Depende do teste com usuários."],
                   ["RS06", "Autonomia de pessoas com deficiência", "Pendente", "Depende de teste com esse público."],
                   ["RS07", "Privacidade e dignidade", "Atendido", "Ajuda sem compartilhar credenciais."],
-                  ["RS08", "Participação de pessoas afetadas", "Parcial" if sessoes else "Pendente", "Começa nas sessões de teste; falta a cocriação."]],
+                  ["RS08", "Participação de pessoas afetadas", "Parcial" if reais else "Pendente", "Começa nas sessões de teste; falta a cocriação."]],
                  [0.09, 0.34, 0.12, 0.45])]
 
     # ----- 8. impacto -----
