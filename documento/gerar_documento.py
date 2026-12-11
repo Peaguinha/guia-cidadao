@@ -282,8 +282,9 @@ def montar():
     h += [p("3. Protótipo funcional", H1),
           p("O protótipo é um aplicativo web em HTML, CSS e JavaScript. Para abrir: servir a pasta <i>Fase2/prototipo</i> "
             "(por exemplo, <font face='Courier'>python -m http.server 5380 --bind 127.0.0.1</font>) e acessar "
-            "<font face='Courier'>http://127.0.0.1:5380</font>. Para usar no celular, a pasta precisa ser publicada em uma "
-            "hospedagem estática com HTTPS."),
+            "<font face='Courier'>http://127.0.0.1:5380</font>. "
+            + ("Versão publicada: <link href='%s' color='#23807C'>%s</link>." % (LINK_DO_PROTOTIPO, LINK_DO_PROTOTIPO) if LINK_DO_PROTOTIPO
+               else "Para usar no celular, a pasta precisa ser publicada em uma hospedagem estática com HTTPS.")),
           telas(("01-inicio", "Início: busca por texto ou voz e serviços por situação de vida."),
                 ("02-servico", "Serviço: custo, local, tempo, lista do que separar e fonte."),
                 ("03-passo", "Passo: ilustração, texto curto, voz e termo explicado.")),
@@ -435,7 +436,7 @@ def montar():
                "O guia deve sempre se apresentar como independente, para não ser confundido com canal oficial.",
                "Quem não tem celular ou internet continua precisando do atendimento presencial: o guia não o substitui.")
     h += [p("9. Próximos passos", H1)]
-    h += lista("Publicar o protótipo em hospedagem com HTTPS para testar no celular.",
+    h += lista(*([] if LINK_DO_PROTOTIPO else ["Publicar o protótipo em hospedagem com HTTPS para testar no celular."]),
                "Aplicar o teste com pelo menos 5 pessoas e registrar as correções (seção 6).",
                "Testar com TalkBack e NVDA e em um Android de entrada.",
                "Conferir em fonte oficial o conteúdo da identidade e confirmar na Secretaria de Saúde como se marca consulta.",
