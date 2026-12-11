@@ -26,7 +26,7 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, PageBreak, P
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FASE2 = os.path.dirname(AQUI)
 SAIDA = os.path.join(FASE2, "Guia_Cidadao_Fase2.pdf")
-LINK_DO_PROTOTIPO = ""  # preencher quando o protótipo for publicado
+LINK_DO_PROTOTIPO = "https://guia-cidadao-unifacisa.vercel.app/"
 
 MARINHO = colors.HexColor("#17375E")
 VERDE = colors.HexColor("#23807C")

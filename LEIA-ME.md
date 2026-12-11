@@ -1,5 +1,7 @@
 # Guia Cidadão — Fase 2
 
+Protótipo publicado: https://guia-cidadao-unifacisa.vercel.app/
+
 - `Guia_Cidadao_Fase2.pdf`: documento de entrega.
 - `prototipo/`: aplicativo web (HTML, CSS e JavaScript, sem instalação).
 - `testes/verificar.py`: verificação técnica; gera as capturas em `capturas/`.
@@ -16,7 +18,7 @@ Depois, acessar http://127.0.0.1:5380
 
 ## Aplicar o teste com usuários (mínimo 5 pessoas, cerca de 20 minutos cada)
 
-1. Publicar a pasta `prototipo` em uma hospedagem com HTTPS e abrir no celular.
+1. Abrir https://guia-cidadao-unifacisa.vercel.app/ no celular.
 2. Entrar em **Sobre → Modo avaliação com usuários**.
 3. Ler o texto de consentimento, preencher código e perfil (sem nome) e seguir as 4 tarefas e o questionário.
 4. Repetir com cada pessoa no mesmo aparelho. No fim, tocar em **Baixar resultados**.
