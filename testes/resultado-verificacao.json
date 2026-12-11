@@ -1,0 +1,55 @@
+{
+  "rotas": 15,
+  "cenarios": {
+    "padrao_390px": {
+      "textos": 300,
+      "alvos": 157,
+      "menorContraste": 5.77,
+      "contrasteBaixo": [],
+      "alvosPequenos": [],
+      "semNome": [],
+      "semAlt": 0,
+      "telasComRolagemLateral": [],
+      "telasSemH1Unico": []
+    },
+    "texto_200_320px": {
+      "textos": 300,
+      "alvos": 157,
+      "menorContraste": 5.77,
+      "contrasteBaixo": [],
+      "alvosPequenos": [],
+      "semNome": [],
+      "semAlt": 0,
+      "telasComRolagemLateral": [],
+      "telasSemH1Unico": []
+    },
+    "alto_contraste_390px": {
+      "textos": 300,
+      "alvos": 157,
+      "menorContraste": 16.13,
+      "contrasteBaixo": [],
+      "alvosPequenos": [],
+      "semNome": [],
+      "semAlt": 0,
+      "telasComRolagemLateral": [],
+      "telasSemH1Unico": []
+    }
+  },
+  "fluxos": {
+    "busca_encontra_inss": true,
+    "busca_sem_resultado_orienta": true,
+    "extrato_so_com_teclado": true,
+    "checklist_permanece": true,
+    "retomar_de_onde_parou": true,
+    "erro_campo_vazio": true,
+    "erro_numero_curto": true,
+    "quiz_da_retorno": true,
+    "ajustes_permanecem": true,
+    "avaliacao_exige_consentimento": true,
+    "avaliacao_salva_sessao_e_sus": true,
+    "avaliacao_baixa_arquivo": true,
+    "funciona_sem_internet": true
+  },
+  "errosConsole": [],
+  "pesoKB": 91.6
+}

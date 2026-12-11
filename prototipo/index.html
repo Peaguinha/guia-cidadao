@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guia passo a passo, em linguagem simples, para serviços públicos digitais.">
+  <meta name="theme-color" content="#14365c">
+  <title>Guia Cidadão</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="pular" id="pular" href="#tela">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca-app" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#f2b441"/><path d="M8 17l5 5 11-12" fill="none" stroke="#14365c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Guia Cidadão</span>
+    </a>
+    <button type="button" class="btn-topo" id="abrir-ajustes" aria-haspopup="dialog">
+      <span aria-hidden="true" class="aa">Aa</span> <span>Ajustes</span>
+    </button>
+  </header>
+
+  <div class="barra-tarefa" id="barra-tarefa" hidden>
+    <p id="texto-tarefa"></p>
+    <button type="button" class="btn btn-principal" id="fim-tarefa">Encerrar tarefa</button>
+  </div>
+
+  <main id="tela" tabindex="-1">
+    <noscript><p>Para usar o guia, ative o JavaScript no navegador. Para falar com o INSS, ligue 135.</p></noscript>
+  </main>
+
+  <nav class="menu" aria-label="Principal">
+    <a href="#/" data-rota="inicio">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span>
+    </a>
+    <a href="#/golpes" data-rota="golpes">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span>Golpes</span>
+    </a>
+    <a href="#/ajuda" data-rota="ajuda">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-1 .700-1.500 1.200-1.500 2.500"/><path d="M12 17.500h.010"/></svg><span>Ajuda</span>
+    </a>
+  </nav>
+
+  <dialog id="painel-ajustes" aria-labelledby="t-ajustes">
+    <form method="dialog">
+      <h2 id="t-ajustes">Ajustes de leitura</h2>
+      <fieldset>
+        <legend>Tamanho do texto</legend>
+        <label class="marca"><input type="radio" name="escala" value="1"><span>Normal</span></label>
+        <label class="marca"><input type="radio" name="escala" value="1.25"><span>Grande</span></label>
+        <label class="marca"><input type="radio" name="escala" value="1.5"><span>Muito grande</span></label>
+        <label class="marca"><input type="radio" name="escala" value="2"><span>Máximo (200%)</span></label>
+      </fieldset>
+      <label class="marca"><input type="checkbox" id="contraste"><span>Alto contraste</span></label>
+      <label class="marca"><input type="checkbox" id="devagar"><span>Voz mais devagar</span></label>
+      <button class="btn btn-principal" value="ok">Pronto</button>
+    </form>
+  </dialog>
+
+  <p class="so-leitor" id="aviso" role="status" aria-live="polite"></p>
+
+  <script src="conteudo.js"></script>
+  <script src="figuras.js"></script>
+  <script src="app.js"></script>
+  <script src="avaliacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+validacao/*.json
+__pycache__/
+*.pyc
