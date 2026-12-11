@@ -147,7 +147,7 @@ def resultados(sessoes):
         vazio = [["Participante", "Perfil / idade", "T1", "T2", "T3", "T4", "SUS"]] + [["P%d" % i, "", "", "", "", "", ""] for i in range(1, 6)]
         return [
             p("<b>Situação nesta versão: os testes com usuários ainda não foram aplicados.</b> Nenhum resultado é apresentado "
-              "como obtido. O instrumento está pronto no protótipo (Sobre, Modo avaliação com usuários) e, em papel, no Apêndice A. "
+              "como obtido. O instrumento está pronto no protótipo (endereço do protótipo seguido de #/avaliacao; na tela inicial, Saiba mais, no fim da página) e, em papel, no Apêndice A. "
               "Depois das sessões, os arquivos baixados vão para a pasta <i>validacao</i> e este documento é gerado de novo, "
               "preenchendo automaticamente esta seção.", NOTA),
             tabela(vazio, [0.15, 0.31, 0.09, 0.09, 0.09, 0.09, 0.18]),
